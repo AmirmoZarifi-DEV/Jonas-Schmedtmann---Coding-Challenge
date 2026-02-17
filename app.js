@@ -1,0 +1,88 @@
+"use strict";
+const game = {
+  team1: "Bayern Munich",
+  team2: "Borrussia Dortmund",
+  players: [
+    [
+      "Neuer",
+      "Pavard",
+      "Martinez",
+      "Alaba",
+      "Davies",
+      "Kimmich",
+      "Goretzka",
+      "Coman",
+      "Muller",
+      "Gnarby",
+      "Lewandowski",
+    ],
+    [
+      "Burki",
+      "Schulz",
+      "Hummels",
+      "Akanji",
+      "Hakimi",
+      "Weigl",
+      "Witsel",
+      "Hazard",
+      "Brandt",
+      "Sancho",
+      "Gotze",
+    ],
+  ],
+  score: "4:0",
+  scored: ["Lewandowski", "Gnarby", "Lewandowski", "Hummels"],
+  date: "Nov 9th, 2037",
+  odds: {
+    team1: 1.33,
+    x: 3.25,
+    team2: 6.5,
+  },
+};
+//! -------------------------------------------------------------------------------
+//// Section 09 / Coding Challenge - 1
+const [players1, players2] = game.players; //todo Task 1
+console.log(players1);
+console.log(players2);
+const [GKNeuer, ...fieldPlayers] = players1; //todo Task 2
+console.log(GKNeuer, fieldPlayers);
+const allPlayers = [...players1, ...players2]; //todo Task 3
+console.log(allPlayers);
+const players1Final = [...players1, "Thiago", "Coutinho", "Perisic"]; //todo Task 4
+console.log(players1Final);
+const { team1, team2, x: draw } = game.odds; //todo Task 5
+console.log(team1, team2, draw);
+const TestData = ["Davies", "Muller", "Lewandowski", "Kimmich"];
+const printGoals = function (...players) {
+  console.log(`${players.length} Scored In This Game (${players})`);
+};
+printGoals(...game.scored);
+printGoals("Davies", "Muller");
+team1 < team2 && console.log(`${game.team1} Is More Likely To Win`);
+team1 > team2 && console.log(`${game.team2} Is More Likely To Win`);
+console.log("------- For Of loop -------");
+//! -------------------------------------------------------------------------------
+//// Section 09 / Coding Challenge - 2
+for (const [i, el] of game.scored.entries()) {
+  //todo Task 1
+  console.log(`Goal ${i + 1}: ${el}`);
+}
+const odds = Object.values(game.odds); //todo Task 2
+let avg = 0;
+for (const i of odds) {
+  avg = avg + i;
+}
+console.log(`Average Of Odds : ${avg / odds.length}`);
+const strDef = Object.entries(game.odds); //todo Task 3
+for (const [key, values] of strDef) {
+  if (game[key] !== undefined) {
+    console.log(`Odds Of Victory For ${game?.[key]} Is ${values}`);
+  } else {
+    console.log(`Odds Of Draw Is ${values}`);
+  }
+}
+const scorers = {}; //todo Bonous Challange
+for (const player of game.scored) {
+  scorers[player] ? scorers[player]++ : (scorers[player] = 1);
+}
+console.log(scorers);
