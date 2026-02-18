@@ -39,6 +39,19 @@ const game = {
     team2: 6.5,
   },
 };
+const gameEvents = new Map([
+  [17, "⚽️ GOAL"],
+  [36, "🔁 Substitution"],
+  [47, "⚽️ GOAL"],
+  [61, "🔁 Substitution"],
+  [64, "🔶 Yellow card"],
+  [69, "🔴 Red card"],
+  [70, "🔁 Substitution"],
+  [72, "🔁 Substitution"],
+  [76, "⚽️ GOAL"],
+  [80, "⚽️ GOAL"],
+  [92, "🔶 Yellow card"],
+]);
 //! -------------------------------------------------------------------------------
 //// Section 09 / Coding Challenge - 1
 const [players1, players2] = game.players; //todo Task 1
@@ -86,3 +99,20 @@ for (const player of game.scored) {
   scorers[player] ? scorers[player]++ : (scorers[player] = 1);
 }
 console.log(scorers);
+//! -------------------------------------------------------------------------------
+//// Section 09 / Coding Challenge - 3
+const $event = [...new Set(gameEvents.values())]; //todo Task 1
+console.log($event);
+gameEvents.delete(64); //todo Task 2
+console.log(
+  `An event happened, on average, every ${90 / gameEvents.size} minutes`,
+);
+
+for (const [key, value] of gameEvents) {
+  //todo Task 3
+  if (key < 45) {
+    console.log(`[First Half] ${key}: ${value}`);
+  } else {
+    console.log(`[Second Half] ${key}: ${value}`);
+  }
+}
